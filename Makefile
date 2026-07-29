@@ -31,3 +31,14 @@ run-v2-test-example:
 		--network host \
 		metal-ansible-modules /bin/bash -ce \
 		  "ansible-playbook example_v2.yaml -vvv"
+
+.PHONY: docs
+docs: test-base
+	docker run --rm -it \
+		-v $(PWD):/metal-modules \
+		-w /metal-modules \
+		metal-ansible-modules /bin/bash -ce "python3 docs/gen_docs.py"
+
+.PHONY: test-base
+test-base:
+	docker build -f Dockerfile.test --build-arg METAL_DEPLOYMENT_BASE_VERSION=$(METAL_DEPLOYMENT_BASE_VERSION) -t metal-ansible-modules .
