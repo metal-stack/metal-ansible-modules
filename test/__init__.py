@@ -14,6 +14,8 @@ MODULE_UTILS_PATH = os.path.join(os.path.dirname(
     os.path.abspath(os.path.dirname(__file__))), 'module_utils')
 INVENTORY_PATH = os.path.join(os.path.dirname(
     os.path.abspath(os.path.dirname(__file__))), 'inventory')
+LOOKUP_PLUGINS_PATH = os.path.join(os.path.dirname(
+    os.path.abspath(os.path.dirname(__file__))), 'lookup_plugins')
 
 V2_TEST_COMMON_LABELS = {
     "ci.metal-stack.io/id": "test",
