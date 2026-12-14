@@ -146,7 +146,7 @@ class Instance(BaseMetalV2Resource):
         return self._project
 
     def _find(self):
-        r = project_pb2.ProjectServiceListRequest(
+        r = admin_project_pb2.ProjectServiceListRequest(
             query=project_pb2.ProjectQuery(
                 labels=common_pb2.Labels(
                     labels={
@@ -228,7 +228,7 @@ class Instance(BaseMetalV2Resource):
             r.project.avatar_url = self._avatar_url
 
         try:
-            resp = self._client.apiv2().project().create(request=r, headers=self._headers)
+            resp = self._client.adminv2().project().create(request=r, headers=self._headers)
             self._project = resp.project
         except ConnectError as e:
             self._module.fail_json(
