@@ -24,7 +24,7 @@ sys.path.insert(0, MODULES_PATH)
 
 PROJECT_UUID = "3e977e81-6ab5-4f28-b608-e7e94d62efb7"
 
-FIND_QUERY = project_pb2.ProjectServiceListRequest(
+FIND_QUERY = admin_project_pb2.ProjectServiceListRequest(
     query=project_pb2.ProjectQuery(
         labels=common_pb2.Labels(labels=V2_TEST_COMMON_LABELS),
     ),
@@ -65,7 +65,7 @@ class TestMetalV2AdminProjectModule(V2MetalModules):
                         labels=common_pb2.Labels(labels=V2_TEST_COMMON_LABELS),
                     )
                 ),
-                response=project_pb2.ProjectServiceCreateResponse(
+                response=admin_project_pb2.ProjectServiceCreateResponse(
                     project=TEST_PROJECT,
                 ),
             ),
