@@ -1,9 +1,9 @@
 #!/bin/bash
 failed=0
 
-for file in $(find . -name test -type d); do
-    echo "Running tests in $(dirname $file)"
-    python -m unittest discover -v -p '*_test.py' -s $(dirname $file) || failed=1
+for file in test/*_test.py; do
+    echo "Running tests in ${file}"
+    python -m unittest -v "${file}" || failed=1
 done
 
 if [ $failed -eq 0 ]; then

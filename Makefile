@@ -1,9 +1,10 @@
 METAL_DEPLOYMENT_BASE_VERSION := latest
+DOCKER_TTY_FLAGS := $(if $(CI),,-it)
 
 .PHONY: test-local
 test-local:
 	docker pull ghcr.io/metal-stack/metal-deployment-base:latest
-	docker run --rm -it -v $(PWD):/work -w /work ghcr.io/metal-stack/metal-deployment-base:latest make test
+	docker run --rm $(DOCKER_TTY_FLAGS) -v $(PWD):/work -w /work ghcr.io/metal-stack/metal-deployment-base:latest make test
 
 .PHONY: test
 test:
@@ -13,7 +14,7 @@ test:
 
 .PHONY: run-test-example
 run-test-example:
-	docker run --rm -it \
+	docker run --rm $(DOCKER_TTY_FLAGS) \
 		-v $(PWD):/metal-modules:ro \
 		-w /metal-modules \
 		--network host \
@@ -23,7 +24,7 @@ run-test-example:
 .PHONY: run-v2-test-example
 run-v2-test-example:
 	docker build -f Dockerfile.test --build-arg METAL_DEPLOYMENT_BASE_VERSION=$(METAL_DEPLOYMENT_BASE_VERSION) -t metal-ansible-modules .
-	docker run --rm -it \
+	docker run --rm $(DOCKER_TTY_FLAGS) \
 		-e METAL_APIV2_TOKEN=$(shell kubectl --context kind-metal-control-plane get secret -n metal-control-plane metal-apiserver-admin-token -o jsonpath='{.data.admin_editor_token}' | base64 -d) \
 		-v $(PWD):/metal-modules:ro \
 		-w /metal-modules \

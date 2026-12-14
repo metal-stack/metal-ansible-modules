@@ -37,9 +37,18 @@ The v2 modules require the [metal-stack-api](https://pypi.org/project/metal-stac
 
 ## Lookup Plugins
 
-| Inventory Name                       | Description         |
-| ------------------------------------ | ------------------- |
-| [metal](lookup_plugins/metal.py)     | Query the metal-api |
+| Plugin Name                            | Description                         | Requirements    |
+| -------------------------------------- | ----------------------------------- | --------------- |
+| [metal](lookup_plugins/metal.py)       | Query the metal-api                 | metal-python    |
+| [metal_v2](lookup_plugins/metal_v2.py) | Query the metal-apiserver (v2 API)  | metal-stack-api |
+
+The `metal_v2` lookup plugin can query every service of the v2 API that provides a `Get` or `List` method. Keyword arguments are passed on as fields of the request message:
+
+```yaml
+- name: List machines of a project in a partition
+  ansible.builtin.set_fact:
+    machines: "{{ lookup('metal_v2', 'list', 'machine', project=project_id, query={'partition': 'partition-a'}) }}"
+```
 
 ## Usage
 

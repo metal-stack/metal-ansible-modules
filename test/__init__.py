@@ -14,6 +14,8 @@ MODULE_UTILS_PATH = os.path.join(os.path.dirname(
     os.path.abspath(os.path.dirname(__file__))), 'module_utils')
 INVENTORY_PATH = os.path.join(os.path.dirname(
     os.path.abspath(os.path.dirname(__file__))), 'inventory')
+LOOKUP_PLUGINS_PATH = os.path.join(os.path.dirname(
+    os.path.abspath(os.path.dirname(__file__))), 'lookup_plugins')
 
 V2_TEST_COMMON_LABELS = {
     "ci.metal-stack.io/id": "test",
@@ -76,6 +78,19 @@ class MetalModules(unittest.TestCase):
         self.addCleanup(self.mock_module_helper.stop)
 
 
+class RequestTypeCheckInterceptor:
+    """fails if a request message is sent to an endpoint that expects a different message type,
+    e.g. an admin api request sent to the user api"""
+
+    def intercept_unary_sync(self, call_next, request, ctx):
+        expected = ctx.method().input.DESCRIPTOR.full_name
+        actual = request.DESCRIPTOR.full_name
+        if expected != actual:
+            raise AssertionError(
+                f"{ctx.method().service_name}/{ctx.method().name} expects {expected}, but got {actual}")
+        return call_next(request, ctx)
+
+
 class V2MetalModules(MetalModules):
     interceptor = None
 
@@ -104,7 +119,7 @@ class V2MetalModules(MetalModules):
     def _patched_init_client(self, module):
         client, headers = self._original_init_client(object(), module)
         if self.interceptor is not None:
-            client._interceptors = [self.interceptor]
+            client._interceptors = [RequestTypeCheckInterceptor(), self.interceptor]
         return client, headers
 
     def tearDown(self):
