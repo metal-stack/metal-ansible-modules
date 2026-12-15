@@ -2,10 +2,7 @@
 # url and token can also be passed with the METAL_APIV2_URL and METAL_APIV2_TOKEN environment variables
 url: http://v2.172.42.0.42.nip.io
 token:
-# "api" (default) lists the machines of all projects the token has access to.
-# "admin" lists all machines with a single request, but requires a token with admin permissions.
-scope: api
-# optionally restrict the inventory to these projects
+# the inventory contains the machines of all projects the token has access to, optionally restricted to these projects
 projects:
   - 00000000-0000-0000-0000-000000000001
 # optional machine query, see MachineQuery in https://github.com/metal-stack/api

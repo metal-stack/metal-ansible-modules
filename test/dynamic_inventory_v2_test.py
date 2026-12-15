@@ -4,8 +4,6 @@ import mock
 from connectrpc.code import Code
 from connectrpc.errors import ConnectError
 from google.protobuf.timestamp_pb2 import Timestamp
-from metalstack.admin.v2 import machine_pb2 as admin_machine_pb2
-from metalstack.admin.v2 import project_pb2 as admin_project_pb2
 from metalstack.api.v2 import (common_pb2, image_pb2, machine_pb2, network_pb2, partition_pb2, project_pb2,
                                size_pb2)
 from metalstack.client import client as apiclient
@@ -154,7 +152,7 @@ class TestMetalV2DynamicInventory(unittest.TestCase):
 
         self.assertDictEqual(inventory, {"_meta": {"hostvars": {}}})
 
-    def test_api_scope(self):
+    def test_host_list(self):
         self.interceptor = TestClientInterceptor([
             RpcCall(
                 request=project_pb2.ProjectServiceListRequest(),
@@ -194,7 +192,7 @@ class TestMetalV2DynamicInventory(unittest.TestCase):
 
         self.assertDictEqual(inventory, expected)
 
-    def test_api_scope_restricted_to_projects_with_query(self):
+    def test_host_list_restricted_to_projects_with_query(self):
         query = machine_pb2.MachineQuery(partition="partition-a")
         query.MergeFrom(MANAGED_QUERY)
 
@@ -217,25 +215,6 @@ class TestMetalV2DynamicInventory(unittest.TestCase):
 
         expected_hostvars = dict(EXPECTED_MACHINE_HOSTVARS, ansible_host="5.6.7.8")
         expected = {"_meta": {"hostvars": {"m-hostname": expected_hostvars}}}
-        expected.update(EXPECTED_MACHINE_GROUPS)
-
-        self.assertDictEqual(inventory, expected)
-
-    def test_admin_scope(self):
-        self.interceptor = TestClientInterceptor([
-            RpcCall(
-                request=admin_project_pb2.ProjectServiceListRequest(),
-                response=admin_project_pb2.ProjectServiceListResponse(projects=[PROJECT]),
-            ),
-            RpcCall(
-                request=admin_machine_pb2.MachineServiceListRequest(query=MANAGED_QUERY),
-                response=admin_machine_pb2.MachineServiceListResponse(machines=[MACHINE]),
-            ),
-        ])
-
-        inventory = metal_v2.host_list(self._config(scope="admin"))
-
-        expected = {"_meta": {"hostvars": {"m-hostname": EXPECTED_MACHINE_HOSTVARS}}}
         expected.update(EXPECTED_MACHINE_GROUPS)
 
         self.assertDictEqual(inventory, expected)
@@ -280,14 +259,10 @@ class TestMetalV2DynamicInventory(unittest.TestCase):
         )
 
     def test_endpoint_names(self):
-        self.assertEqual("metalstack.admin.v2.MachineService/List",
-                         metal_v2._endpoint(admin_machine_pb2.MachineServiceListRequest()))
+        self.assertEqual("metalstack.api.v2.MachineService/List",
+                         metal_v2._endpoint(machine_pb2.MachineServiceListRequest()))
         self.assertEqual("metalstack.api.v2.ProjectService/List",
                          metal_v2._endpoint(project_pb2.ProjectServiceListRequest()))
-
-    def test_invalid_scope(self):
-        with self.assertRaisesRegex(metal_v2.InventoryError, "scope"):
-            metal_v2.host_list(self._config(scope="infra"))
 
     def test_missing_token(self):
         with mock.patch.dict("os.environ", {}, clear=True):
@@ -297,11 +272,10 @@ class TestMetalV2DynamicInventory(unittest.TestCase):
     def test_empty_config_values_fall_back_to_environment(self):
         env = dict(METAL_APIV2_URL=V2_TEST_API_URL, METAL_APIV2_TOKEN=V2_TEST_API_TOKEN)
         with mock.patch.dict("os.environ", env, clear=True):
-            c = metal_v2.Configuration(dict(url=None, token=None, scope=None, projects=None))
+            c = metal_v2.Configuration(dict(url=None, token=None, projects=None))
 
             self.assertEqual(c.url(), V2_TEST_API_URL)
             self.assertEqual(c.token(), V2_TEST_API_TOKEN)
-            self.assertEqual(c.scope(), "api")
             self.assertEqual(c.projects(), [])
 
     def test_group_names_are_valid(self):

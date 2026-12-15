@@ -36,7 +36,7 @@ The v2 modules require the [metal-stack-api](https://pypi.org/project/metal-stac
 | [metal.py](inventory/metal.py)       | Dynamic inventory for metal-stack            | metal-python    |
 | [metal_v2.py](inventory/metal_v2.py) | Dynamic inventory for metal-stack (v2 API)   | metal-stack-api |
 
-The `metal_v2` inventory contains all machines labeled with `ci.metal-stack.io/manager=ansible`. It is configured through `METAL_APIV2_URL` and `METAL_APIV2_TOKEN` or a config file (`METAL_ANSIBLE_INVENTORY_V2_CONFIG`, see [metal_v2_config.example.yaml](inventory/metal_v2_config.example.yaml)). By default it uses the user api and only sees the projects the token has access to. The admin api can be used with `scope: admin`.
+The `metal_v2` inventory contains all machines labeled with `ci.metal-stack.io/manager=ansible`. It is configured through `METAL_APIV2_URL` and `METAL_APIV2_TOKEN` or a config file (`METAL_ANSIBLE_INVENTORY_V2_CONFIG`, see [metal_v2_config.example.yaml](inventory/metal_v2_config.example.yaml)). It only uses the user api and therefore only sees the projects the token has access to, the admin api is deliberately not supported.
 
 Group names of the `metal_v2` inventory are valid Ansible group names: they are prefixed with their kind and all characters other than letters, digits and underscores are replaced by `_`, e.g. `project_12e1b1db_44d7_4f57_9c9d_5799b582ab8f`, `size_c1_xlarge_x86`, `partition_partition_a`, `image_ubuntu_24_04`, `rack_rack_1`, `tenant_tt`, `metal` and `metal_firewalls`.
 

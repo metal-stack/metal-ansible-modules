@@ -3,9 +3,8 @@
 
 Only machines carrying the label ci.metal-stack.io/manager=ansible are part of the inventory.
 
-By default the inventory uses the user api ("api" scope): it lists all projects the token has access to and
-the machines of each of these projects. Using the "admin" scope lists all machines of the installation with
-a single request, but it requires a token with admin permissions.
+The inventory only uses the user api: it lists all projects the token has access to and the machines of each
+of these projects. The admin api is deliberately not supported.
 
 All group names only consist of letters, digits and underscores, so they are valid Ansible group names.
 """
@@ -23,8 +22,6 @@ try:
     from connectrpc.errors import ConnectError
     from google.protobuf.json_format import ParseDict, ParseError
     from metalstack.api.v2 import common_pb2, machine_pb2, network_pb2, project_pb2
-    from metalstack.admin.v2 import machine_pb2 as admin_machine_pb2
-    from metalstack.admin.v2 import project_pb2 as admin_project_pb2
     from metalstack.client import client as apiclient
 
     METAL_STACK_API_AVAILABLE = True
@@ -33,8 +30,6 @@ except ImportError:
 
 ANSIBLE_CI_MANAGED_KEY = "ci.metal-stack.io/manager"
 ANSIBLE_CI_MANAGED_VALUE = "ansible"
-
-SCOPES = ["api", "admin"]
 
 
 class InventoryError(Exception):
@@ -70,9 +65,6 @@ class Configuration:
 
     def timeout(self):
         return self._config.get("timeout")
-
-    def scope(self):
-        return self._config.get("scope") or os.environ.get("METAL_ANSIBLE_INVENTORY_V2_SCOPE") or "api"
 
     def projects(self):
         return self._config.get("projects") or []
@@ -133,10 +125,6 @@ def host_list(c):
     if not token:
         raise InventoryError("token or METAL_APIV2_TOKEN must be provided")
 
-    scope = c.scope()
-    if scope not in SCOPES:
-        raise InventoryError("scope must be one of %s" % SCOPES)
-
     client_args = dict(baseurl=url)
     if c.timeout():
         client_args["timeout"] = c.timeout()
@@ -148,10 +136,7 @@ def host_list(c):
     def call(method, request):
         return _call(url, headers, method, request)
 
-    if scope == "admin":
-        projects, machines = _fetch_admin(client, call, query, c.projects())
-    else:
-        projects, machines = _fetch_api(client, call, query, c.projects())
+    projects, machines = _fetch(client, call, query, c.projects())
 
     return _build_inventory(c, projects, machines)
 
@@ -195,7 +180,7 @@ def _machine_query(raw):
     return query
 
 
-def _fetch_api(client, call, query, project_ids):
+def _fetch(client, call, query, project_ids):
     api = client.apiv2()
 
     projects = call(api.project().list,
@@ -208,20 +193,6 @@ def _fetch_api(client, call, query, project_ids):
         request = machine_pb2.MachineServiceListRequest(
             project=project.uuid, query=query)
         machines.extend(call(api.machine().list, request).machines)
-
-    return projects, machines
-
-
-def _fetch_admin(client, call, query, project_ids):
-    admin = client.adminv2()
-
-    projects = call(admin.project().list,
-                    admin_project_pb2.ProjectServiceListRequest()).projects
-
-    request = admin_machine_pb2.MachineServiceListRequest(query=query)
-    machines = call(admin.machine().list, request).machines
-    if project_ids:
-        machines = [m for m in machines if m.allocation.project in project_ids]
 
     return projects, machines
 
