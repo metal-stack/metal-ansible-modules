@@ -6,11 +6,16 @@ test-local:
 	docker pull ghcr.io/metal-stack/metal-deployment-base:latest
 	docker run --rm $(DOCKER_TTY_FLAGS) -v $(PWD):/work -w /work ghcr.io/metal-stack/metal-deployment-base:latest make test
 
-.PHONY: test
-test:
+.PHONY: deps
+deps:
 	python3 -m pip install --upgrade pip
-	python3 -m pip install mock metal_python metal-stack-api
+	python3 -m pip install mock metal_python metal-stack-api antsibull-docs-parser==1.2.3
+
+.PHONY: test
+test: deps
 	./test.sh
+	@before=$$(mktemp -d) && cp -r docs/. $$before && python3 docs/gen_docs.py > /dev/null && \
+	if ! diff -r $$before docs; then echo "docs are outdated, run 'make docs' and commit the changes"; exit 1; fi
 
 .PHONY: run-test-example
 run-test-example:
@@ -33,11 +38,12 @@ run-v2-test-example:
 		  "ansible-playbook example_v2.yaml -vvv"
 
 .PHONY: docs
-docs: test-base
-	docker run --rm $(DOCKER_TTY_FLAGS) \
-		-v $(PWD):/metal-modules \
-		-w /metal-modules \
-		metal-ansible-modules /bin/bash -ce "python3 docs/gen_docs.py"
+docs:
+	docker run --rm $(DOCKER_TTY_FLAGS) -v $(PWD):/work -w /work ghcr.io/metal-stack/metal-deployment-base:$(METAL_DEPLOYMENT_BASE_VERSION) make deps gen-docs
+
+.PHONY: gen-docs
+gen-docs:
+	python3 docs/gen_docs.py
 
 .PHONY: test-base
 test-base:
