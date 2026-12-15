@@ -5,14 +5,11 @@ A module to manage metal machine entities
 ## Synopsis
 
 - Manages machine entities in the metal-api.
-
 - Requires metal_python to be installed.
-
 
 ## Requirements
 
 - [metal-python](https://pypi.org/project/metal-python/)
-
 
 ## Parameters
 
@@ -33,19 +30,13 @@ A module to manage metal machine entities
 | `tags` | str | no |  |  | The tags of the machine. |
 | `userdata` | str | no |  |  | The userdata to inject into the machine provisioning sequence. |
 
-
-
 ## Return Values
 
 | Key | Type | Returned | Description | Sample |
 |-----|------|----------|-------------|--------|
 | `id` | str | always | machine id | 306bc4ad-33cd-4744-8c6a-6b601f7179ea |
 
-
-
-
 **Version added:** 2.8
-
 
 ## Examples
 
@@ -68,11 +59,8 @@ A module to manage metal machine entities
     state: absent
 ```
 
-
 ## Authors
 
 - metal-stack
-
-
 
 *status: stableinterface, supported_by: community*

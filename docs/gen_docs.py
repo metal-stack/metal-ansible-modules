@@ -45,6 +45,15 @@ def rst_to_md(text):
     return text
 
 
+def as_list(val):
+    # ansible allows fields like description or author to be a string or a list of strings
+    if val is None:
+        return []
+    if isinstance(val, str):
+        return [val]
+    return list(val)
+
+
 def fmt_default(val):
     if val is None:
         return ""
@@ -78,7 +87,7 @@ def collect_params(options):
         params.append(
             {
                 "name": name,
-                "description": rst_to_md(" ".join(opt.get("description", []))),
+                "description": rst_to_md(" ".join(as_list(opt.get("description")))),
                 "required": opt.get("required", False),
                 "default": fmt_default(opt.get("default")),
                 "choices": fmt_choices(opt.get("choices", [])),
@@ -108,7 +117,7 @@ def collect_returns(returns):
         rets.append(
             {
                 "name": name,
-                "description": rst_to_md(" ".join(ret.get("description", []))),
+                "description": rst_to_md(" ".join(as_list(ret.get("description")))),
                 "returned": ret.get("returned", ""),
                 "type": ret.get("type", ""),
                 "sample": sample_escaped,
@@ -130,7 +139,8 @@ def main():
 
     env = Environment(
         loader=FileSystemLoader(DOCS),
-        keep_trailing_newline=False,
+        trim_blocks=True,
+        lstrip_blocks=True,
     )
     template = env.get_template("module.md.j2")
 
@@ -151,21 +161,21 @@ def main():
         markdown = template.render(
             module_name=doc.get("module", "unknown"),
             short_description=rst_to_md(doc.get("short_description", "")),
-            description=[rst_to_md(d) for d in doc.get("description", [])],
+            description=[rst_to_md(d) for d in as_list(doc.get("description"))],
             options=options,
             returns=returns,
             multi_samples=multi_samples,
             examples=(examples or "").strip(),
-            authors=doc.get("author", []),
+            authors=as_list(doc.get("author")),
             version_added=doc.get("version_added", ""),
-            requirements=[rst_to_md(r) for r in doc.get("requirements", [])],
+            requirements=[rst_to_md(r) for r in as_list(doc.get("requirements"))],
             status=", ".join(metadata.get("status", [])),
             supported_by=metadata.get("supported_by", ""),
         )
 
         out_path = os.path.join(DOCS, f"{module_name}.md")
         with open(out_path, "w") as f:
-            f.write(markdown)
+            f.write(markdown.rstrip() + "\n")
 
         print(f"Generated {out_path}")
 
@@ -190,21 +200,21 @@ def main():
         markdown = template.render(
             module_name=doc.get("lookup", "unknown"),
             short_description=rst_to_md(doc.get("short_description", "")),
-            description=[rst_to_md(d) for d in doc.get("description", [])],
+            description=[rst_to_md(d) for d in as_list(doc.get("description"))],
             options=options,
             returns=returns,
             multi_samples=multi_samples,
             examples=(examples or "").strip(),
-            authors=doc.get("author", []),
+            authors=as_list(doc.get("author")),
             version_added=doc.get("version_added", ""),
-            requirements=[rst_to_md(r) for r in doc.get("requirements", [])],
+            requirements=[rst_to_md(r) for r in as_list(doc.get("requirements"))],
             status=", ".join(metadata.get("status", [])),
             supported_by=metadata.get("supported_by", ""),
         )
 
         out_path = os.path.join(DOCS, f"lookup_{plugin_name}.md")
         with open(out_path, "w") as f:
-            f.write(markdown)
+            f.write(markdown.rstrip() + "\n")
 
         print(f"Generated {out_path}")
 
@@ -229,21 +239,21 @@ def main():
         markdown = template.render(
             module_name=doc.get("inventory", "unknown"),
             short_description=rst_to_md(doc.get("short_description", "")),
-            description=[rst_to_md(d) for d in doc.get("description", [])],
+            description=[rst_to_md(d) for d in as_list(doc.get("description"))],
             options=options,
             returns=returns,
             multi_samples=multi_samples,
             examples=(examples or "").strip(),
-            authors=doc.get("author", []),
+            authors=as_list(doc.get("author")),
             version_added=doc.get("version_added", ""),
-            requirements=[rst_to_md(r) for r in doc.get("requirements", [])],
+            requirements=[rst_to_md(r) for r in as_list(doc.get("requirements"))],
             status=", ".join(metadata.get("status", [])),
             supported_by=metadata.get("supported_by", ""),
         )
 
         out_path = os.path.join(DOCS, f"inventory_{script_name}.md")
         with open(out_path, "w") as f:
-            f.write(markdown)
+            f.write(markdown.rstrip() + "\n")
 
         print(f"Generated {out_path}")
 

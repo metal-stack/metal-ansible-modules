@@ -34,7 +34,7 @@ run-v2-test-example:
 
 .PHONY: docs
 docs: test-base
-	docker run --rm -it \
+	docker run --rm $(DOCKER_TTY_FLAGS) \
 		-v $(PWD):/metal-modules \
 		-w /metal-modules \
 		metal-ansible-modules /bin/bash -ce "python3 docs/gen_docs.py"

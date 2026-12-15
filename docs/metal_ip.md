@@ -5,14 +5,11 @@ A module to manage metal ip entities
 ## Synopsis
 
 - Manages ip entities in the metal-api.
-
 - Requires metal_python to be installed.
-
 
 ## Requirements
 
 - [metal-python](https://pypi.org/project/metal-python/)
-
 
 ## Parameters
 
@@ -26,26 +23,20 @@ A module to manage metal ip entities
 | `state` | str | no | `present` | `absent`, `present` | Assert the state of the ip. Use `present` to create or update a ip and `absent` to delete it. |
 | `type` | str | no | `static` | `static`, `ephemeral` | The type of the ip. |
 
-
-
 ## Return Values
 
 | Key | Type | Returned | Description | Sample |
 |-----|------|----------|-------------|--------|
-| `ip` | str | always | ip address | 212.34.83.13 |
-
-
-
+| `ip` | str | always | ip address | 203.0.113.10 |
 
 **Version added:** 2.8
-
 
 ## Examples
 
 ```yaml
 - name: allocate a specific ip
   metal_ip:
-    ip: 212.34.83.13
+    ip: 203.0.113.10
     name: my-ip
     description: "my static ip"
     network: internet-fra-equ01
@@ -62,15 +53,12 @@ A module to manage metal ip entities
 
 - name: free an ip
   metal_ip:
-    ip: 212.34.83.13
+    ip: 203.0.113.10
     state: absent
 ```
-
 
 ## Authors
 
 - metal-stack
-
-
 
 *status: stableinterface, supported_by: community*

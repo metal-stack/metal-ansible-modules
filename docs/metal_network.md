@@ -5,14 +5,11 @@ A module to manage metal network entities
 ## Synopsis
 
 - Manages network entities in the metal-api.
-
 - Requires metal_python to be installed.
-
 
 ## Requirements
 
 - [metal-python](https://pypi.org/project/metal-python/)
-
 
 ## Parameters
 
@@ -24,8 +21,6 @@ A module to manage metal network entities
 | `partition` | str | yes |  |  | The partition to allocate the network in. |
 | `project` | str | yes |  |  | The project of the network. |
 | `state` | str | no | `present` | `absent`, `present` | Assert the state of the network. Use `present` to create or update a network and `absent` to delete it. |
-
-
 
 ## Return Values
 
@@ -42,10 +37,7 @@ A module to manage metal network entities
 ]
 ```
 
-
-
 **Version added:** 2.8
-
 
 ## Examples
 
@@ -65,11 +57,8 @@ A module to manage metal network entities
     state: absent
 ```
 
-
 ## Authors
 
 - metal-stack
-
-
 
 *status: stableinterface, supported_by: community*

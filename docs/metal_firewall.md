@@ -5,14 +5,11 @@ A module to manage metal firewall entities
 ## Synopsis
 
 - Manages firewall entities in the metal-api.
-
 - Requires metal_python to be installed.
-
 
 ## Requirements
 
 - [metal-python](https://pypi.org/project/metal-python/)
-
 
 ## Parameters
 
@@ -32,19 +29,13 @@ A module to manage metal firewall entities
 | `state` | str | no | `present` | `absent`, `present` | Assert the state of the firewall. Use `present` to create or update a firewall and `absent` to release it. |
 | `tags` | str | no |  |  | The tags of the firewall. |
 
-
-
 ## Return Values
 
 | Key | Type | Returned | Description | Sample |
 |-----|------|----------|-------------|--------|
 | `id` | str | always | firewall id | 306bc4ad-33cd-4744-8c6a-6b601f7179ea |
 
-
-
-
 **Version added:** 2.8
-
 
 ## Examples
 
@@ -79,11 +70,8 @@ A module to manage metal firewall entities
     state: absent
 ```
 
-
 ## Authors
 
 - metal-stack
-
-
 
 *status: stableinterface, supported_by: community*

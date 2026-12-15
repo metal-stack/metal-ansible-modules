@@ -5,18 +5,13 @@ A module to manage api token entities.
 ## Synopsis
 
 - Manages api token entities in the metal-apiserver.
-
 - Requires metal-stack-api to be installed.
-
 - Authentication can be provided via the *api_url* and *api_token* options or the METAL_APIV2_URL and METAL_APIV2_TOKEN environment variables.
-
 - An optional *api_timeout* can be set to limit the request duration.
-
 
 ## Requirements
 
 - [metal-stack-api](https://pypi.org/project/metal-stack-api/)
-
 
 ## Parameters
 
@@ -32,8 +27,6 @@ A module to manage api token entities.
 | `state` | str | no | `present` | `absent`, `present` | Assert the state of the token. Use `present` to create or update a token and `absent` to delete it. |
 | `tenant_roles` | str | no |  |  | A map of tenant identifiers to tenant roles. |
 | `use_latest_identifier` | str | no | `false` |  | If set to true and multiple resources with the same identifier label are found, the module acts on the latest created resource. If set to false (default) and multiple resources match, the module will fail with an error. |
-
-
 
 ## Return Values
 
@@ -71,10 +64,7 @@ A module to manage api token entities.
 }
 ```
 
-
-
 **Version added:** 2.18
-
 
 ## Examples
 
@@ -94,11 +84,8 @@ A module to manage api token entities.
     state: absent
 ```
 
-
 ## Authors
 
 - metal-stack
-
-
 
 *status: stableinterface, supported_by: community*
