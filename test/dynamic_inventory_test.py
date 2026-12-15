@@ -191,12 +191,12 @@ class TestMetalDynamicInventory(unittest.TestCase):
                 }
             },
             # host groups
-            '12e1b1db-44d7-4f57-9c9d-5799b582ab8f': ['m-hostname'],
-            'metal': ['m-hostname'],
-            'ubuntu': ['m-hostname'],
-            'rack-1': ['m-hostname'],
-            'partition-a': ['m-hostname'],
-            'c1-xlarge-x86': ['m-hostname'],
+            '12e1b1db-44d7-4f57-9c9d-5799b582ab8f': {'hosts': ['m-hostname']},
+            'metal': {'hosts': ['m-hostname']},
+            'ubuntu': {'hosts': ['m-hostname']},
+            'rack-1': {'hosts': ['m-hostname']},
+            'partition-a': {'hosts': ['m-hostname']},
+            'c1-xlarge-x86': {'hosts': ['m-hostname']},
         }
 
         self.assertDictEqual(inventory, expected)
