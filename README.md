@@ -8,13 +8,13 @@ The v2 modules require the [metal-stack-api](https://pypi.org/project/metal-stac
 
 ## Modules
 
-| Module Name                                 | Description                           | Requirements |
-| ------------------------------------------- | ------------------------------------- | ------------ |
-| [metal_ip](library/metal_ip.py)             | Manages metal-stack IP entities       | metal-python |
-| [metal_firewall](library/metal_firewall.py) | Manages metal-stack firewall entities | metal-python |
-| [metal_machine](library/metal_machine.py)   | Manages metal-stack machine entities  | metal-python |
-| [metal_network](library/metal_network.py)   | Manages metal-stack network entities  | metal-python |
-| [metal_project](library/metal_project.py)   | Manages metal-stack project entities  | metal-python |
+| Module Name                                     | Description                           | Requirements |
+| ----------------------------------------------- | ------------------------------------- | ------------ |
+| [metal_ip](docs/metal_ip.md)                    | Manages metal-stack IP entities       | metal-python |
+| [metal_firewall](docs/metal_firewall.md)        | Manages metal-stack firewall entities | metal-python |
+| [metal_machine](docs/metal_machine.md)          | Manages metal-stack machine entities  | metal-python |
+| [metal_network](docs/metal_network.md)          | Manages metal-stack network entities  | metal-python |
+| [metal_project](docs/metal_project.md)          | Manages metal-stack project entities  | metal-python |
 
 ## V2 Modules
 
@@ -31,9 +31,9 @@ The v2 modules require the [metal-stack-api](https://pypi.org/project/metal-stac
 
 ## Dynamic Inventories
 
-| Inventory Name                  | Description                       |
-| ------------------------------- | --------------------------------- |
-| [metal.py](inventory/metal.py)  | Dynamic inventory for metal-stack |
+| Inventory Name                              | Description                       |
+| ------------------------------------------- | --------------------------------- |
+| [metal](docs/inventory_metal.md)            | Dynamic inventory for metal-stack |
 
 ## Lookup Plugins
 
