@@ -216,11 +216,8 @@ def _append_to_inventory(inventory, key, host):
     if not key:
         return
 
-    if key not in inventory:
-        inventory[key] = []
-
-    hosts = inventory[key]
-    hosts.append(host)
+    group = inventory.setdefault(key, dict(hosts=[]))
+    group["hosts"].append(host)
 
 
 def host_vars(host):
