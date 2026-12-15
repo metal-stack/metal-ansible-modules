@@ -9,6 +9,10 @@ A module to manage metal ip entities.
 - Authentication can be provided via the *api_url* and *api_token* options or the METAL_APIV2_URL and METAL_APIV2_TOKEN environment variables.
 - An optional *api_timeout* can be set to limit the request duration.
 
+## Requirements
+
+- [metal-stack-api](https://github.com/metal-stack/api)
+
 ## Parameters
 
 | Parameter | Type | Required | Default | Choices | Comments |

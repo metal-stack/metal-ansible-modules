@@ -68,7 +68,7 @@ DOCUMENTATION = """
       api_timeout:
         description: The request timeout in seconds.
     requirements:
-      - metal-stack-api
+      - L(metal-stack-api,https://github.com/metal-stack/api)
 """
 
 EXAMPLES = """

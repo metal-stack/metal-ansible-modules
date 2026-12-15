@@ -12,7 +12,7 @@ Query the metal-apiserver (v2 API)
 
 ## Requirements
 
-- metal-stack-api
+- [metal-stack-api](https://github.com/metal-stack/api)
 
 ## Parameters
 

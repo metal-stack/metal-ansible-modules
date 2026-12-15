@@ -120,6 +120,8 @@ options:
 
 author:
     - metal-stack
+requirements:
+    - L(metal-stack-api,https://github.com/metal-stack/api)
 '''
 
 EXAMPLES = '''

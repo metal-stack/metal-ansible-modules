@@ -11,7 +11,7 @@ A module to manage api token entities.
 
 ## Requirements
 
-- [metal-stack-api](https://pypi.org/project/metal-stack-api/)
+- [metal-stack-api](https://github.com/metal-stack/api)
 
 ## Parameters
 
